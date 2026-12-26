@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>కందులాపురం బడి - గణితము | తీసివేత (Subtraction)</title>
+    <!-- Anek Telugu font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Anek Telugu', 'Segoe UI', sans-serif;
+            background-color: #e6f2fa;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 15px;
+        }
+
+        .page-wrapper {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ---------- TOP HEADER BANNER ---------- */
+        .header-banner {
+            background: linear-gradient(135deg, #073b6b 0%, #0d5287 55%, #0a4675 100%);
+            border-radius: 14px;
+            padding: 22px 20px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(8, 50, 90, 0.22);
+            border: 2px solid #ffffff;
+        }
+
+        .header-banner h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .header-banner .class-line {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .header-banner .sub-line {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: #d8ecff;
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .main-card {
+            background: linear-gradient(155deg, #073b6b 0%, #0c4d80 45%, #0e588f 100%);
+            border-radius: 16px;
+            padding: 28px 26px;
+            box-shadow: 0 8px 24px rgba(8, 50, 90, 0.25);
+            border: 2px solid #ffffff;
+        }
+
+        /* ---------- TOP NAV ---------- */
+        .top-nav {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid #ffffff;
+            border-radius: 8px;
+            color: #ffffff;
+            font-family: 'Anek Telugu', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* ---------- SECTION DIVIDER ---------- */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 8px 0 18px;
+        }
+
+        .section-divider::before,
+        .section-divider::after {
+            content: "";
+            flex: 1;
+            height: 1.5px;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .section-divider span {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f3b33d;
+            white-space: nowrap;
+        }
+
+        /* ---------- STUDENT INFO ---------- */
+        .student-info {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .info-box {
+            background: linear-gradient(155deg, #094473 0%, #0e588f 100%);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #cbe4fa;
+            margin-bottom: 6px;
+        }
+
+        .info-box p {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: #f3b33d;
+        }
+
+        /* ---------- DIFFICULTY SELECTOR ---------- */
+        .difficulty-selector {
+            background: rgba(0, 0, 0, 0.18);
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .difficulty-selector h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #f3b33d;
+            margin-bottom: 16px;
+        }
+
+        .difficulty-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .difficulty-btn {
+            padding: 10px 22px;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 8px;
+            background: linear-gradient(155deg, #094473 0%, #0e588f 100%);
+            color: #ffffff;
+            font-family: 'Anek Telugu', sans-serif;
+            font-size: 0.98rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .difficulty-btn:hover {
+            background: linear-gradient(155deg, #0b5288 0%, #1269a3 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 15, 35, 0.35);
+        }
+
+        .difficulty-btn.active {
+            background: #f3b33d;
+            color: #073b6b;
+            border-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(243, 179, 61, 0.35);
+        }
+
+        /* ---------- QUESTION ---------- */
+        .question-container {
+            background: rgba(0, 0, 0, 0.18);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            padding: 26px 22px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #cbe4fa;
+            margin-bottom: 16px;
+        }
+
+        .question {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 22px;
+            letter-spacing: 2px;
+            direction: ltr;
+        }
+
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        input {
+            font-size: 2.2rem;
+            width: 200px;
+            text-align: center;
+            padding: 10px 14px;
+            border: 3px solid #ffffff;
+            border-radius: 12px;
+            outline: none;
+            background: #ffffff;
+            color: #073b6b;
+            font-family: 'Anek Telugu', sans-serif;
+            font-weight: 700;
+            direction: ltr;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #f3b33d;
+            box-shadow: 0 0 0 4px rgba(243, 179, 61, 0.35);
+        }
+
+        input:disabled {
+            background: #d6e6f2;
+            color: #4a6d88;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border: 1.5px solid #ffffff;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            font-family: 'Anek Telugu', sans-serif;
+            font-size: 0.96rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn {
+            background: rgba(243, 179, 61, 0.22);
+            border-color: #f3b33d;
+        }
+
+        .submit-btn:hover {
+            background: rgba(243, 179, 61, 0.4);
+        }
+
+        /* ---------- FEEDBACK ---------- */
+        .feedback {
+            text-align: center;
+            font-size: 1.15rem;
+            font-weight: 600;
+            min-height: 48px;
+            margin-bottom: 18px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .feedback.correct {
+            color: #073b6b;
+            background: #d4f5d4;
+            border: 2px solid #2e7d32;
+        }
+
+        .feedback.incorrect {
+            color: #7a0000;
+            background: #ffd6d6;
+            border: 2px solid #c62828;
+        }
+
+        .feedback.hint {
+            color: #5a4300;
+            background: #fff4c2;
+            border: 2px solid #b88d00;
+        }
+
+        /* ---------- METHOD BOX ---------- */
+        .method-box {
+            background: rgba(0, 0, 0, 0.22);
+            border: 1.5px dashed rgba(255, 255, 255, 0.6);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 18px;
+            direction: ltr;
+        }
+
+        .method-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #f3b33d;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .method-steps {
+            font-size: 0.95rem;
+            color: #cbe4fa;
+            line-height: 1.7;
+            text-align: left;
+            padding-left: 18px;
+        }
+
+        /* ---------- PROGRESS ---------- */
+        .progress-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            height: 16px;
+            background: rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            border: 1.5px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #f3b33d, #ffd77a);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .progress-text {
+            color: #cbe4fa;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* ---------- INSTRUCTIONS ---------- */
+        .instructions {
+            background: rgba(0, 0, 0, 0.18);
+            border-left: 4px solid #f3b33d;
+            border-radius: 8px;
+            padding: 14px 16px;
+            margin-top: 18px;
+        }
+
+        .instructions h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f3b33d;
+            margin-bottom: 8px;
+        }
+
+        .instructions p {
+            font-size: 0.92rem;
+            color: #cbe4fa;
+            line-height: 1.6;
+        }
+
+        /* ---------- CELEBRATION ---------- */
+        .celebration {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 59, 107, 0.97);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .celebration.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .celebration h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #f3b33d;
+            margin-bottom: 16px;
+        }
+
+        .certificate {
+            background: linear-gradient(155deg, #0c4d80 0%, #0e588f 100%);
+            border: 2px solid #f3b33d;
+            border-radius: 14px;
+            padding: 22px 24px;
+            margin: 10px 0 20px;
+            max-width: 560px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .certificate h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #f3b33d;
+            margin-bottom: 12px;
+        }
+
+        .certificate p {
+            font-size: 1rem;
+            color: #ffffff;
+            margin: 6px 0;
+            font-weight: 500;
+        }
+
+        .certificate p strong {
+            color: #cbe4fa;
+        }
+
+        #final-message {
+            font-size: 1.1rem;
+            color: #cbe4fa;
+            margin-bottom: 20px;
+            max-width: 560px;
+        }
+
+        .restart-btn {
+            padding: 12px 30px;
+            background: #f3b33d;
+            border: 2px solid #ffffff;
+            border-radius: 8px;
+            color: #073b6b;
+            font-family: 'Anek Telugu', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .restart-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        /* ---------- FOOTER ---------- */
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            color: #cbe4fa;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .footer p {
+            margin: 4px 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            .header-banner h1 { font-size: 1.75rem; }
+            .header-banner .class-line { font-size: 1.02rem; }
+            .main-card { padding: 20px 16px; }
+            .student-info { grid-template-columns: repeat(2, 1fr); }
+            .question { font-size: 2.3rem; padding: 14px; }
+            input { font-size: 1.9rem; width: 160px; }
+            .btn { padding: 10px 14px; font-size: 0.9rem; }
+            .difficulty-btn { padding: 9px 16px; font-size: 0.9rem; }
+            .celebration h2 { font-size: 1.7rem; }
+            .certificate h3 { font-size: 1.25rem; }
+        }
+
+        @media (max-width: 480px) {
+            .header-banner h1 { font-size: 1.5rem; }
+            .student-info { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .info-box p { font-size: 1.35rem; }
+            .question { font-size: 1.9rem; letter-spacing: 1px; }
+            input { font-size: 1.6rem; width: 140px; }
+            .buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 260px; justify-content: center; }
+            .difficulty-buttons { flex-direction: column; align-items: center; }
+            .difficulty-btn { width: 100%; max-width: 240px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <!-- TOP HEADER BANNER -->
+        <header class="header-banner">
+            <h1>కందులాపురం బడి</h1>
+            <div class="class-line">గణితము | Mathematics</div>
+            <div class="sub-line">తీసివేత (Subtraction) సాధన — తరగతి 4 & 5</div>
+        </header>
+
+        <!-- MAIN CARD -->
+        <main class="main-card">
+            <!-- NAVIGATION -->
+            <div class="top-nav">
+                <a href="maths-class5.html" class="back-link">← వెనుకకు వెళ్ళండి</a>
+            </div>
+
+            <!-- STUDENT INFO -->
+            <div class="student-info">
+                <div class="info-box">
+                    <h3><i class="fas fa-star"></i> స్కోరు</h3>
+                    <p id="score">0</p>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-check-circle"></i> సరైనవి</h3>
+                    <p id="correct-count">0</p>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-question-circle"></i> ప్రశ్నలు</h3>
+                    <p id="question-count">0/10</p>
+                </div>
+                <div class="info-box">
+                    <h3><i class="fas fa-trophy"></i> స్థాయి</h3>
+                    <p id="level">2-అంకెలు</p>
+                </div>
+            </div>
+
+            <!-- DIFFICULTY -->
+            <div class="section-divider"><span>స్థాయి ఎంపిక</span></div>
+            <div class="difficulty-selector">
+                <h3>వ్యవకలన స్థాయిని ఎంచుకోండి:</h3>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-level="two-digit">2-అంకెల సంఖ్యలు</button>
+                    <button class="difficulty-btn" data-level="three-digit">3-అంకెల సంఖ్యలు</button>
+                    <button class="difficulty-btn" data-level="four-digit">4-అంకెల సంఖ్యలు</button>
+                </div>
+            </div>
+
+            <!-- QUESTION -->
+            <div class="section-divider"><span>ప్రశ్న</span></div>
+            <div class="question-container">
+                <div class="question-title" id="question-title">2-అంకెల సంఖ్యల వ్యవకలనం</div>
+                <div class="question" id="question-text">45 - 23 = ?</div>
+                <div class="input-container">
+                    <input type="number" id="answer-input" placeholder="జవాబు ఇక్కడ నమోదు చేయండి" min="0">
+                    <div class="buttons">
+                        <button class="btn submit-btn" id="submit-btn">
+                            <i class="fas fa-paper-plane"></i> జవాబు సమర్పించండి
+                        </button>
+                        <button class="btn" id="next-btn">
+                            <i class="fas fa-forward"></i> తరువాతి ప్రశ్న
+                        </button>
+                        <button class="btn" id="hint-btn">
+                            <i class="fas fa-lightbulb"></i> సూచన
+                        </button>
+                        <button class="btn" id="new-btn">
+                            <i class="fas fa-redo"></i> కొత్త ప్రశ్న
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEEDBACK -->
+            <div class="feedback" id="feedback"></div>
+
+            <!-- METHOD -->
+            <div id="method-container"></div>
+
+            <!-- PROGRESS -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <p class="progress-text" id="progress-text">పురోగతి: 0%</p>
+            </div>
+
+            <!-- INSTRUCTIONS -->
+            <div class="instructions">
+                <h4><i class="fas fa-info-circle"></i> సూచనలు:</h4>
+                <p>1. మొదట సంఖ్యల స్థాయిని ఎంచుకోండి. 2. ప్రశ్నకు జవాబు నమోదు చేయండి. 3. "జవాబు సమర్పించండి" బటన్ నొక్కండి. 4. సూచన కోసం "సూచన" బటన్ వాడండి. 5. 10 ప్రశ్నలు పూర్తి చేసిన తర్వాత మీ సర్టిఫికేట్ పొందండి.</p>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer">
+                <p>కందులాపురం బడి • గణిత ప్రతిభలను రూపుదిద్దడం • తరగతి 4 & 5 విద్యార్థుల కోసం</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- CELEBRATION OVERLAY -->
+    <div class="celebration" id="celebration">
+        <h2>🎉 అభినందనలు! 🎉</h2>
+        <div class="certificate">
+            <h3>గణిత నైపుణ్య సర్టిఫికేట్</h3>
+            <p><strong>బడి:</strong> కందులాపురం బడి</p>
+            <p><strong>విద్యార్థి:</strong> గణిత చాంపియన్</p>
+            <p><strong>స్థాయి:</strong> <span id="cert-level">2-అంకెలు</span></p>
+            <p><strong>స్కోరు:</strong> <span id="cert-score">0/10</span></p>
+            <p><strong>తేదీ:</strong> <span id="cert-date">ఈ రోజు</span></p>
+            <p><strong>ప్రశంసలు:</strong> మీరు వ్యవకలనంలో నైపుణ్యం సాధించారు!</p>
+        </div>
+        <p id="final-message"></p>
+        <button class="restart-btn" id="restart-btn">
+            <i class="fas fa-redo"></i> మళ్లీ ప్రారంభించండి
+        </button>
+    </div>
+
+    <script>
+        let score = 0;
+        let correctCount = 0;
+        let currentQuestion = 1;
+        const totalQuestions = 10;
+        let currentDifficulty = "two-digit";
+        let currentAnswer = 0;
+        let num1 = 0, num2 = 0;
+        let hasBorrowing = false;
+
+        const scoreElement = document.getElementById("score");
+        const correctCountElement = document.getElementById("correct-count");
+        const questionCountElement = document.getElementById("question-count");
+        const levelElement = document.getElementById("level");
+        const questionTitleElement = document.getElementById("question-title");
+        const questionTextElement = document.getElementById("question-text");
+        const answerInput = document.getElementById("answer-input");
+        const feedbackElement = document.getElementById("feedback");
+        const methodContainer = document.getElementById("method-container");
+        const progressFill = document.getElementById("progress-fill");
+        const progressText = document.getElementById("progress-text");
+        const celebrationElement = document.getElementById("celebration");
+        const certLevelElement = document.getElementById("cert-level");
+        const certScoreElement = document.getElementById("cert-score");
+        const certDateElement = document.getElementById("cert-date");
+        const finalMessageElement = document.getElementById("final-message");
+
+        const difficultyButtons = document.querySelectorAll(".difficulty-btn");
+        const submitBtn = document.getElementById("submit-btn");
+        const nextBtn = document.getElementById("next-btn");
+        const hintBtn = document.getElementById("hint-btn");
+        const newBtn = document.getElementById("new-btn");
+        const restartBtn = document.getElementById("restart-btn");
+
+        const difficultySettings = {
+            "two-digit": {
+                min1: 20, max1: 99,
+                min2: 10, max2: 99,
+                title: "2-అంకెల సంఖ్యల వ్యవకలనం",
+                levelName: "2-అంకెలు"
+            },
+            "three-digit": {
+                min1: 100, max1: 999,
+                min2: 50, max2: 999,
+                title: "3-అంకెల సంఖ్యల వ్యవకలనం",
+                levelName: "3-అంకెలు"
+            },
+            "four-digit": {
+                min1: 1000, max1: 9999,
+                min2: 500, max2: 9999,
+                title: "4-అంకెల సంఖ్యల వ్యవకలనం",
+                levelName: "4-అంకెలు"
+            }
+        };
+
+        function initGame() {
+            score = 0;
+            correctCount = 0;
+            currentQuestion = 1;
+            updateUI();
+            generateQuestion();
+            celebrationElement.classList.remove("show");
+            answerInput.disabled = false;
+            answerInput.focus();
+            methodContainer.innerHTML = "";
+        }
+
+        function generateQuestion() {
+            const settings = difficultySettings[currentDifficulty];
+
+            num1 = Math.floor(Math.random() * (settings.max1 - settings.min1 + 1)) + settings.min1;
+
+            let max2ForQuestion = Math.min(num1 - 1, settings.max2);
+            let min2ForQuestion = Math.max(settings.min2, Math.floor(num1 * 0.3));
+
+            if (max2ForQuestion < min2ForQuestion) {
+                max2ForQuestion = num1 - 1;
+                min2ForQuestion = Math.max(1, Math.floor(num1 * 0.1));
+            }
+
+            num2 = Math.floor(Math.random() * (max2ForQuestion - min2ForQuestion + 1)) + min2ForQuestion;
+
+            if (num2 > num1) {
+                let temp = num1; num1 = num2; num2 = temp;
+            }
+
+            currentAnswer = num1 - num2;
+            hasBorrowing = checkForBorrowing(num1, num2);
+
+            questionTextElement.textContent = `${num1} − ${num2} = ?`;
+            questionTitleElement.textContent = settings.title;
+
+            answerInput.value = "";
+            feedbackElement.textContent = "";
+            feedbackElement.className = "feedback";
+            methodContainer.innerHTML = "";
+
+            questionCountElement.textContent = `${currentQuestion}/${totalQuestions}`;
+
+            const progressPercent = ((currentQuestion - 1) / totalQuestions) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+            progressText.textContent = `పురోగతి: ${Math.round(progressPercent)}%`;
+
+            if (currentDifficulty === "two-digit") {
+                answerInput.placeholder = "జవాబు (ఉదా: 22)";
+            } else if (currentDifficulty === "three-digit") {
+                answerInput.placeholder = "జవాబు (ఉదా: 245)";
+            } else {
+                answerInput.placeholder = "జవాబు (ఉదా: 1523)";
+            }
+        }
+
+        function checkForBorrowing(a, b) {
+            const aStr = a.toString().padStart(4, '0');
+            const bStr = b.toString().padStart(4, '0');
+            for (let i = 3; i >= 0; i--) {
+                if (parseInt(aStr[i]) < parseInt(bStr[i])) return true;
+            }
+            return false;
+        }
+
+        function checkAnswer() {
+            const userAnswer = parseInt(answerInput.value);
+
+            if (isNaN(userAnswer)) {
+                feedbackElement.textContent = "దయచేసి సంఖ్య నమోదు చేయండి!";
+                feedbackElement.className = "feedback incorrect";
+                return;
+            }
+
+            if (userAnswer === currentAnswer) {
+                score += 10;
+                correctCount++;
+                feedbackElement.innerHTML = `<i class="fas fa-check-circle"></i> శభాష్! సరైన జవాబు! ${num1} − ${num2} = ${currentAnswer}`;
+                feedbackElement.className = "feedback correct";
+
+                if (currentDifficulty === "three-digit") score += 5;
+                if (currentDifficulty === "four-digit") score += 10;
+                if (hasBorrowing) score += 5;
+
+                if (hasBorrowing) showBorrowingMethod();
+            } else {
+                feedbackElement.innerHTML = `<i class="fas fa-times-circle"></i> జవాబు సరిగ్గా లేదు. సరైన జవాబు: ${currentAnswer}`;
+                feedbackElement.className = "feedback incorrect";
+
+                setTimeout(() => {
+                    if (hasBorrowing) showBorrowingMethod();
+                }, 500);
+            }
+
+            updateUI();
+            answerInput.disabled = true;
+
+            if (currentQuestion >= totalQuestions) {
+                setTimeout(showCelebration, 1500);
+            }
+        }
+
+        function showBorrowingMethod() {
+            let methodHTML = `
+                <div class="method-box">
+                    <div class="method-title"><i class="fas fa-calculator"></i> వ్యవకలన విధానం (బారోయింగ్ పద్ధతి):</div>
+                    <div class="method-steps">
+                        <p>1. ${num1} నుండి ${num2} ను తీసివేయాలి</p>
+                        <p>2. ఒకట్ల స్థానం: ${num1 % 10} − ${num2 % 10}</p>
+            `;
+
+            if ((num1 % 10) < (num2 % 10)) {
+                methodHTML += `<p>3. పదుల నుండి ఒకట్లు తీసుకోండి: ${Math.floor(num1/10)%10} → ${Math.floor(num1/10)%10 - 1}, ఒకట్లు: ${(num1 % 10) + 10}</p>`;
+            }
+
+            methodHTML += `
+                        <p>4. చివరి జవాబు: ${currentAnswer}</p>
+                        <p>5. సరిచూసుకోండి: ${currentAnswer} + ${num2} = ${currentAnswer + num2} (ఇది ${num1} కి సమానం)</p>
+                    </div>
+                </div>
+            `;
+
+            methodContainer.innerHTML = methodHTML;
+        }
+
+        function showHint() {
+            let hint = "";
+            if (currentDifficulty === "two-digit") {
+                hint = `ఒకట్ల స్థానం మొదట: ${num1 % 10} − ${num2 % 10}. పదుల స్థానం తర్వాత: ${Math.floor(num1/10)} − ${Math.floor(num2/10)}.`;
+                if (hasBorrowing) hint += " ఒకట్ల స్థానంలో బారోయింగ్ అవసరం!";
+            } else if (currentDifficulty === "three-digit") {
+                hint = `వందలు, పదులు, ఒకట్లు స్థానాల ప్రకారం తీసివేయండి.`;
+                if (hasBorrowing) hint += ` బారోయింగ్ పద్ధతిని ఉపయోగించండి.`;
+            } else {
+                hint = `వేలు, వందలు, పదులు, ఒకట్లు స్థానాల ప్రకారం తీసివేయండి.`;
+                if (hasBorrowing) hint += ` ప్రతి స్థానంలో బారోయింగ్ చేయండి.`;
+            }
+
+            feedbackElement.innerHTML = `<i class="fas fa-lightbulb"></i> సూచన: ${hint}`;
+            feedbackElement.className = "feedback hint";
+
+            if (hasBorrowing) setTimeout(showBorrowingMethod, 500);
+        }
+
+        function nextQuestion() {
+            if (currentQuestion >= totalQuestions) {
+                showCelebration();
+                return;
+            }
+            currentQuestion++;
+            generateQuestion();
+            answerInput.disabled = false;
+            answerInput.focus();
+        }
+
+        function showCelebration() {
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            let message = "";
+            let praise = "";
+
+            if (percentage === 100) {
+                message = "పర్ఫెక్ట్ స్కోరు! మీరు వ్యవకలన మాస్టర్!";
+                praise = "మీరు గణితంలో అసాధారణ ప్రతిభ కనబరిచారు!";
+            } else if (percentage >= 80) {
+                message = "అద్భుతం! మీకు వ్యవకలనం బాగా అలవాటైంది!";
+                praise = "మీ నైపుణ్యం అభినందనీయం!";
+            } else if (percentage >= 60) {
+                message = "బాగున్నది! కొంచెం మరింత సాధన చేయండి!";
+                praise = "మీరు మంచి పురోగతి సాధించారు!";
+            } else {
+                message = "సాధన చేస్తూనే ఉండండి! మీరు మెరుగు పడతారు!";
+                praise = "ప్రతి సారి ముందుకు సాగడం ముఖ్యం!";
+            }
+
+            const today = new Date();
+            const dateStr = today.getDate() + "/" + (today.getMonth() + 1) + "/" + today.getFullYear();
+
+            certLevelElement.textContent = difficultySettings[currentDifficulty].levelName;
+            certScoreElement.textContent = `${correctCount}/${totalQuestions} (${percentage}%)`;
+            certDateElement.textContent = dateStr;
+            finalMessageElement.textContent = `${message} ${praise}`;
+
+            celebrationElement.classList.add("show");
+        }
+
+        function updateUI() {
+            scoreElement.textContent = score;
+            correctCountElement.textContent = correctCount;
+            questionCountElement.textContent = `${currentQuestion}/${totalQuestions}`;
+            levelElement.textContent = difficultySettings[currentDifficulty].levelName;
+        }
+
+        function setDifficulty(level) {
+            currentDifficulty = level;
+            difficultyButtons.forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.level === level);
+            });
+            levelElement.textContent = difficultySettings[level].levelName;
+            questionTitleElement.textContent = difficultySettings[level].title;
+            generateQuestion();
+            answerInput.disabled = false;
+            answerInput.focus();
+        }
+
+        difficultyButtons.forEach(button => {
+            button.addEventListener("click", () => setDifficulty(button.dataset.level));
+        });
+
+        submitBtn.addEventListener("click", checkAnswer);
+        nextBtn.addEventListener("click", nextQuestion);
+        hintBtn.addEventListener("click", showHint);
+        newBtn.addEventListener("click", generateQuestion);
+        restartBtn.addEventListener("click", initGame);
+
+        answerInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") checkAnswer();
+        });
+
+        window.addEventListener("DOMContentLoaded", initGame);
+    </script>
+
+</body>
+</html>
